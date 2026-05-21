@@ -31,8 +31,8 @@ export default function Sidebar() {
   return (
     <aside className="w-60 shrink-0 border-r bg-card flex flex-col h-full">
       <div className="px-5 py-6 border-b">
-        <p className="text-xs font-semibold text-muted-foreground uppercase tracking-widest mb-1">LaunchPad AI</p>
-        <p className="text-sm font-medium">Acme Robotics Onboarding</p>
+        <p className="text-xs font-semibold uppercase tracking-widest mb-1 brand-gradient-text">LaunchPad AI</p>
+        <p className="text-sm font-medium text-foreground/80">Acme Robotics Onboarding</p>
       </div>
       <nav className="flex-1 px-3 py-4 space-y-1">
         {nav.map(({ label, href, icon: Icon }) => (
@@ -42,7 +42,7 @@ export default function Sidebar() {
             className={cn(
               "flex items-center gap-3 px-3 py-2 rounded-md text-sm transition-colors",
               pathname === href
-                ? "bg-primary text-primary-foreground font-medium"
+                ? "nav-active font-medium"
                 : "text-muted-foreground hover:bg-accent hover:text-accent-foreground"
             )}
           >

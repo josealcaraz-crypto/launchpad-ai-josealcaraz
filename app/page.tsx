@@ -20,17 +20,17 @@ export default function HomePage() {
   return (
     <div className="max-w-4xl mx-auto space-y-8">
       <div>
-        <h1 className="text-2xl font-bold">Acme Robotics, Inc.</h1>
+        <h1 className="text-2xl font-bold heading-gradient-text">Acme Robotics, Inc.</h1>
         <p className="text-muted-foreground mt-1">401(k) Plan Onboarding — ForUsAll</p>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         {modules.map(({ label, href, icon: Icon, description }) => (
           <Link key={href} href={href} className="group">
-            <Card className="h-full transition-shadow hover:shadow-md">
+            <Card className="h-full module-card">
               <CardHeader className="flex flex-row items-center justify-between pb-2 space-y-0">
                 <CardTitle className="text-sm font-medium flex items-center gap-2">
-                  <Icon className="h-4 w-4 text-muted-foreground" />
+                  <Icon className="h-4 w-4 text-primary" />
                   {label}
                 </CardTitle>
                 <div className="flex items-center gap-2">
