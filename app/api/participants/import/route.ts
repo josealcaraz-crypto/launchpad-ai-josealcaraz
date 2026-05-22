@@ -35,6 +35,15 @@ export async function POST(req: NextRequest) {
     const text = await file.text();
     const rows = parseCSV(text);
 
+    function parsePct(val: string): number | null {
+      const n = parseFloat(val.replace("%", "").trim());
+      return isNaN(n) ? null : n;
+    }
+    function parseEligible(row: Record<string, string>): boolean {
+      const val = pick(row, "eligible", "eligibility_status", "eligibility").toLowerCase();
+      return val === "true" || val === "yes" || val === "eligible" || val === "1";
+    }
+
     const records = rows.map((row) => ({
       employee_id: pick(row, "employee_id", "employeeid", "id", "emp_id"),
       first_name: pick(row, "first_name", "firstname", "first"),
@@ -44,9 +53,9 @@ export async function POST(req: NextRequest) {
       hire_date: pick(row, "hire_date", "hiredate", "start_date") || null,
       termination_date: pick(row, "termination_date", "termdate") || null,
       employment_status: pick(row, "employment_status", "status", "emp_status") || "active",
-      eligible: pick(row, "eligible", "eligibility").toLowerCase() === "true",
-      enrollment_status: pick(row, "enrollment_status", "enrolled") || "not_enrolled",
-      deferral_pct: Number(pick(row, "deferral_pct", "deferral", "contribution_pct")) || null,
+      eligible: parseEligible(row),
+      enrollment_status: pick(row, "enrollment_status", "enrolled") || "enrolled",
+      deferral_pct: parsePct(pick(row, "deferral_pct", "current_deferral_rate", "deferral_rate", "deferral", "contribution_pct")),
       deferral_type: pick(row, "deferral_type") || "pre_tax",
       ytd_contributions: Number(pick(row, "ytd_contributions", "ytd_contrib")) || null,
     })).filter((r) => r.employee_id);
