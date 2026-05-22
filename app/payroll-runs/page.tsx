@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -24,6 +24,7 @@ const STATUS_STYLES: Record<string, string> = {
 };
 
 export default function PayrollRunsPage() {
+  const fileInputRef = useRef<HTMLInputElement>(null);
   const [runs, setRuns] = useState<PayrollRun[]>([]);
   const [loading, setLoading] = useState(true);
   const [uploading, setUploading] = useState(false);
@@ -105,12 +106,10 @@ export default function PayrollRunsPage() {
               <p className="font-medium text-sm">Upload payroll_run_0{runNumber}.csv</p>
               <p className="text-xs text-muted-foreground">Run {runNumber} of 5</p>
             </div>
-            <label className="cursor-pointer">
-              {uploading
-                ? <Button disabled size="sm"><Loader2 className="h-3.5 w-3.5 mr-1.5 animate-spin" />Uploading…</Button>
-                : <Button size="sm">Choose File</Button>}
-              <input type="file" accept=".csv" className="hidden" onChange={(e) => { const f = e.target.files?.[0]; if (f) handleFile(f); }} />
-            </label>
+            {uploading
+              ? <Button disabled size="sm"><Loader2 className="h-3.5 w-3.5 mr-1.5 animate-spin" />Uploading…</Button>
+              : <Button size="sm" onClick={() => fileInputRef.current?.click()}>Choose File</Button>}
+            <input ref={fileInputRef} type="file" accept=".csv" className="hidden" onChange={(e) => { const f = e.target.files?.[0]; if (f) handleFile(f); }} />
           </CardContent>
           {(error || successMsg) && (
             <CardContent className="pt-0 pb-4">

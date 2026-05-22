@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useCallback } from "react";
+import { useState, useCallback, useRef } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -40,6 +40,7 @@ function ConfidenceBadge({ score }: { score: number }) {
 }
 
 export default function PlanPage() {
+  const fileInputRef = useRef<HTMLInputElement>(null);
   const [dragging, setDragging] = useState(false);
   const [status, setStatus] = useState<"idle" | "extracting" | "review" | "saved">("idle");
   const [extracted, setExtracted] = useState<Extracted>({});
@@ -128,10 +129,8 @@ export default function PlanPage() {
               <p className="font-semibold">Drop your plan PDF here</p>
               <p className="text-sm text-muted-foreground mt-1">or click to browse</p>
             </div>
-            <label className="cursor-pointer">
-              <Button variant="outline">Choose File</Button>
-              <input type="file" accept=".pdf" className="hidden" onChange={onFileInput} />
-            </label>
+            <Button variant="outline" onClick={() => fileInputRef.current?.click()}>Choose File</Button>
+            <input ref={fileInputRef} type="file" accept=".pdf" className="hidden" onChange={onFileInput} />
             {error && <p className="text-sm text-red-500">{error}</p>}
           </CardContent>
         </Card>

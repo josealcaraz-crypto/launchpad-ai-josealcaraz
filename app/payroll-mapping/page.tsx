@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useCallback } from "react";
+import { useState, useCallback, useRef } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -21,6 +21,7 @@ const CONFIDENCE_STYLES: Record<string, string> = {
 };
 
 export default function PayrollMappingPage() {
+  const fileInputRef = useRef<HTMLInputElement>(null);
   const [status, setStatus] = useState<"idle" | "loading" | "review" | "saved">("idle");
   const [mapping, setMapping] = useState<MappingRow[]>([]);
   const [fileName, setFileName] = useState("");
@@ -103,10 +104,8 @@ export default function PayrollMappingPage() {
               <p className="font-semibold">Drop payroll_run_01.csv here</p>
               <p className="text-sm text-muted-foreground mt-1">or click to browse</p>
             </div>
-            <label className="cursor-pointer">
-              <Button variant="outline">Choose File</Button>
-              <input type="file" accept=".csv" className="hidden" onChange={(e) => { const f = e.target.files?.[0]; if (f) handleFile(f); }} />
-            </label>
+            <Button variant="outline" onClick={() => fileInputRef.current?.click()}>Choose File</Button>
+            <input ref={fileInputRef} type="file" accept=".csv" className="hidden" onChange={(e) => { const f = e.target.files?.[0]; if (f) handleFile(f); }} />
             {error && <p className="text-sm text-red-500">{error}</p>}
           </CardContent>
         </Card>
